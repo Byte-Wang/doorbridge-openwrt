@@ -1,0 +1,105 @@
+diff --git a/target/linux/ramips/dts/mt7628an_doorbridge_st-220.dts b/target/linux/ramips/dts/mt7628an_doorbridge_st-220.dts
+new file mode 100644
+index 0000000..1f444d5
+--- /dev/null
++++ b/target/linux/ramips/dts/mt7628an_doorbridge_st-220.dts
+@@ -0,0 +1,80 @@
++// SPDX-License-Identifier: GPL-2.0-or-later OR MIT
++
++#include "mt7628an.dtsi"
++
++#include <dt-bindings/gpio/gpio.h>
++#include <dt-bindings/input/input.h>
++
++/ {
++	compatible = "doorbridge,st-220", "mediatek,mt7628an-soc";
++	model = "DoorBridge ST-220";
++
++	keys {
++		compatible = "gpio-keys";
++
++		reset {
++			label = "reset";
++			gpios = <&gpio 38 GPIO_ACTIVE_LOW>;
++			linux,code = <KEY_RESTART>;
++		};
++	};
++};
++
++&spi0 {
++	status = "okay";
++
++	flash@0 {
++		compatible = "jedec,spi-nor";
++		reg = <0>;
++		spi-max-frequency = <10000000>;
++
++		partitions {
++			compatible = "fixed-partitions";
++			#address-cells = <1>;
++			#size-cells = <1>;
++
++			partition@0 {
++				label = "bootloader";
++				reg = <0x0 0x40000>;
++				read-only;
++			};
++
++			factory: partition@40000 {
++				label = "factory";
++				reg = <0x40000 0x10000>;
++				read-only;
++			};
++
++			partition@50000 {
++				compatible = "denx,uimage";
++				label = "firmware";
++				reg = <0x50000 0x7b0000>;
++			};
++		};
++	};
++};
++
++&ethernet {
++	nvmem-cells = <&macaddr_factory_4>;
++	nvmem-cell-names = "mac-address";
++};
++
++&esw {
++	mediatek,portmap = <0x3e>;
++};
++
++&wmac {
++	status = "okay";
++
++	mediatek,mtd-eeprom = <&factory 0x0>;
++};
++
++&factory {
++	compatible = "nvmem-cells";
++	#address-cells = <1>;
++	#size-cells = <1>;
++
++	macaddr_factory_4: macaddr@4 {
++		reg = <0x4 0x6>;
++	};
++};
+diff --git a/target/linux/ramips/image/mt76x8.mk b/target/linux/ramips/image/mt76x8.mk
+index 2106324..f24b136 100644
+--- a/target/linux/ramips/image/mt76x8.mk
++++ b/target/linux/ramips/image/mt76x8.mk
+@@ -164,6 +164,14 @@ define Device/duzun_dm06
+ endef
+ TARGET_DEVICES += duzun_dm06
+ 
++define Device/doorbridge_st-220
++  IMAGE_SIZE := 7872k
++  DEVICE_VENDOR := DoorBridge
++  DEVICE_MODEL := ST-220
++  SUPPORTED_DEVICES += st-220
++endef
++TARGET_DEVICES += doorbridge_st-220
++
+ define Device/elecom_wrc-1167fs
+   IMAGE_SIZE := 7360k
+   DEVICE_VENDOR := ELECOM
