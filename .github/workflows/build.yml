@@ -59,6 +59,10 @@ jobs:
           make defconfig 2>&1 | tee /tmp/defconfig.log
           echo "=== defconfig 警告 ==="
           grep -iE 'warning|error|unmet|invalid|depend' /tmp/defconfig.log || echo "(无警告)"
+          echo "=== 强制设置 luci 依赖(绕过 defconfig 循环 select 解析) ==="
+          for pkg in luci-base luci-mod-admin-full luci-theme-bootstrap luci-mod-status luci-mod-system luci-mod-network luci-lib-nixio_notls luci-lib-ip luci-lib-jsonc luci-lib-base liblucihttp-lua rpcd-mod-file cgi-io lua libubus-lua libiwinfo-lua rpcd-mod-iwinfo uhttpd uhttpd-mod-ubus rpcd; do
+            ./scripts/config --enable CONFIG_PACKAGE_$pkg 2>/dev/null || true
+          done
 
       - name: Verify LuCI is enabled
         run: |
