@@ -53,9 +53,9 @@ jobs:
       - name: Expand config
         run: |
           cd openwrt
-          make defconfig 2>&1 | tee /tmp/defconfig.log
-          echo "=== defconfig 警告 ==="
-          grep -iE 'warning|error|unmet|invalid|depend' /tmp/defconfig.log || echo "(无警告)"
+          make oldconfig 2>&1 | tee /tmp/oldconfig.log
+          echo "=== oldconfig 警告 ==="
+          grep -iE 'warning|error|unmet|invalid|depend' /tmp/oldconfig.log || echo "(无警告)"
 
       - name: Verify LuCI is enabled
         run: |
