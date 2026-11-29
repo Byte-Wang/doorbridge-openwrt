@@ -53,7 +53,7 @@ jobs:
       - name: Expand config
         run: |
           cd openwrt
-          make oldconfig 2>&1 | tee /tmp/oldconfig.log
+          yes "" | make oldconfig 2>&1 | tee /tmp/oldconfig.log
           echo "=== oldconfig 警告 ==="
           grep -iE 'warning|error|unmet|invalid|depend' /tmp/oldconfig.log || echo "(无警告)"
 
