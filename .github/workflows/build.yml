@@ -23,6 +23,10 @@ jobs:
         run: |
           git clone --depth 1 --branch openwrt-22.03 https://github.com/openwrt/openwrt.git
 
+      - name: Use custom feeds (GitHub mirrors)
+        run: |
+          cp config/feeds.conf openwrt/feeds.conf.default
+
       - name: Apply device patch (DTS + image entry)
         run: |
           cd openwrt
@@ -47,6 +51,11 @@ jobs:
         run: |
           cd openwrt
           make defconfig
+
+      - name: Verify LuCI is enabled
+        run: |
+          cd openwrt
+          grep -q '^CONFIG_PACKAGE_luci=y' .config && echo "LuCI: OK" || { echo "ERROR: LuCI not in .config"; exit 1; }
 
       - name: Build firmware
         run: |
