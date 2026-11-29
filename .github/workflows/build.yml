@@ -45,6 +45,9 @@ jobs:
         run: |
           cd openwrt
           ./scripts/feeds update -a
+          sed -i 's/+rpcd-mod-luci//' feeds/luci/modules/luci-base/Makefile
+          echo "=== luci-base 依赖（去掉 rpcd-mod-luci 后）==="
+          grep 'LUCI_DEPENDS' feeds/luci/modules/luci-base/Makefile
           ./scripts/feeds install -a
           echo "=== feeds 安装结果 ==="
           ls package/feeds/ 2>/dev/null || echo "package/feeds 不存在"
