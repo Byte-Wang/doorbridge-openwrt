@@ -45,7 +45,10 @@ jobs:
         run: |
           cd openwrt
           ./scripts/feeds update -a
-          ./scripts/feeds install -a
+          ./scripts/feeds install luci
+          echo "=== feeds 安装结果 ==="
+          ls package/feeds/ 2>/dev/null || echo "package/feeds 不存在"
+          ls package/feeds/luci/ 2>/dev/null | head || echo "luci feed 未安装"
 
       - name: Expand config
         run: |
@@ -55,6 +58,8 @@ jobs:
       - name: Verify LuCI is enabled
         run: |
           cd openwrt
+          echo "=== .config 中的 luci 行 ==="
+          grep -i 'CONFIG_PACKAGE_luci' .config || echo "(无 luci 相关行)"
           grep -q '^CONFIG_PACKAGE_luci=y' .config && echo "LuCI: OK" || { echo "ERROR: LuCI not in .config"; exit 1; }
 
       - name: Build firmware
