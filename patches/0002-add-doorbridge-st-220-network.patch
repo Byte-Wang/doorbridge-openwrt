@@ -1,0 +1,12 @@
+diff --git a/target/linux/ramips/mt76x8/base-files/etc/board.d/02_network b/target/linux/ramips/mt76x8/base-files/etc/board.d/02_network
+index deb1749..4d1ba3d 100644
+--- a/target/linux/ramips/mt76x8/base-files/etc/board.d/02_network
++++ b/target/linux/ramips/mt76x8/base-files/etc/board.d/02_network
+@@ -106,6 +106,7 @@ ramips_setup_interfaces()
+ 		ucidef_add_switch "switch0" \
+ 			"1:lan:4" "2:lan:3" "3:lan:2" "4:lan:1" "0:wan" "6@eth0"
+ 		;;
++	doorbridge,st-220|\
+ 	jotale,js76x8-8m|\
+ 	jotale,js76x8-16m|\
+ 	jotale,js76x8-32m)

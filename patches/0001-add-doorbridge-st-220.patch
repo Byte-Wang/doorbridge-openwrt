@@ -15,6 +15,10 @@ index 0000000..1f444d5
 +	compatible = "doorbridge,st-220", "mediatek,mt7628an-soc";
 +	model = "DoorBridge ST-220";
 +
++	chosen {
++		bootargs = "console=ttyS0,115200";
++	};
++
 +	keys {
 +		compatible = "gpio-keys";
 +
@@ -63,10 +67,6 @@ index 0000000..1f444d5
 +&ethernet {
 +	nvmem-cells = <&macaddr_factory_4>;
 +	nvmem-cell-names = "mac-address";
-+};
-+
-+&esw {
-+	mediatek,portmap = <0x3e>;
 +};
 +
 +&wmac {
