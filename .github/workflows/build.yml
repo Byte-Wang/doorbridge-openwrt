@@ -45,7 +45,7 @@ jobs:
         run: |
           cd openwrt
           ./scripts/feeds update -a
-          ./scripts/feeds install luci-base luci-mod-admin-full luci-theme-bootstrap
+          ./scripts/feeds install -a
           echo "=== feeds 安装结果 ==="
           ls package/feeds/ 2>/dev/null || echo "package/feeds 不存在"
           ls package/feeds/luci/ 2>/dev/null | head || echo "luci feed 未安装"
